@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Rides - PayTrack Ghana</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="rides.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <button class="back-btn" id="backBtn">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <h1 class="app-title">My Rides</h1>
+        <button class="new-ride-btn" id="newRideBtn">
+            <i class="fas fa-plus"></i>
+        </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-content">
+        <!-- Ride Stats -->
+        <section class="ride-stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Rides</h3>
+                        <div class="stat-value" id="totalRides">0</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Spent</h3>
+                        <div class="stat-value">₵<span id="totalSpent">0.00</span></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Distance</h3>
+                        <div class="stat-value"><span id="totalDistance">0</span> km</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ride Filters -->
+        <section class="filters-section">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">
+                    <i class="fas fa-list"></i>
+                    All Rides
+                </button>
+                <button class="filter-tab" data-filter="upcoming">
+                    <i class="fas fa-clock"></i>
+                    Upcoming
+                </button>
+                <button class="filter-tab" data-filter="completed">
+                    <i class="fas fa-check-circle"></i>
+                    Completed
+                </button>
+                <button class="filter-tab" data-filter="cancelled">
+                    <i class="fas fa-times-circle"></i>
+                    Cancelled
+                </button>
+            </div>
+        </section>
+
+        <!-- Rides List -->
+        <section class="rides-section">
+            <div class="rides-list" id="ridesList">
+                <!-- Rides will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions-section">
+            <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+            
+            <div class="quick-actions-grid">
+                <button class="quick-action-btn" id="bookRideBtn">
+                    <i class="fas fa-car"></i>
+                    <span>Book Ride</span>
+                </button>
+                
+                <button class="quick-action-btn" id="scheduleRideBtn">
+                    <i class="fas fa-calendar-plus"></i>
+                    <span>Schedule Ride</span>
+                </button>
+                
+                <button class="quick-action-btn" id="favoriteRoutesBtn">
+                    <i class="fas fa-heart"></i>
+                    <span>Favorite Routes</span>
+                </button>
+                
+                <button class="quick-action-btn" id="rideHistoryBtn">
+                    <i class="fas fa-history"></i>
+                    <span>Ride History</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-item">
+            <i class="fas fa-home nav-icon"></i>
+            <span>Home</span>
+        </a>
+        <a href="fares.html" class="nav-item">
+            <i class="fas fa-money-bill-wave nav-icon"></i>
+            <span>Fares</span>
+        </a>
+        <a href="accounts.html" class="nav-item active">
+            <i class="fas fa-user nav-icon"></i>
+            <span>Account</span>
+        </a>
+    </nav>
+
+    <!-- Book Ride Modal -->
+    <div class="modal" id="bookRideModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" id="closeBookRideModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2>Book a Ride</h2>
+            </div>
+            <div class="modal-body">
+                <form id="bookRideForm">
+                    <div class="form-group">
+                        <label for="pickupLocation">Pickup Location</label>
+                        <input type="text" id="pickupLocation" name="pickupLocation" placeholder="Enter pickup location" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <input type="text" id="destination" name="destination" placeholder="Enter destination" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rideType">Ride Type</label>
+                        <select id="rideType" name="rideType" required>
+                            <option value="">Select ride type</option>
+                            <option value="standard">Standard</option>
+                            <option value="premium">Premium</option>
+                            <option value="shared">Shared Ride</option>
+                            <option value="bike">Motorcycle</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" name="paymentMethod" required>
+                            <option value="">Select payment method</option>
+                            <option value="wallet">Wallet</option>
+                            <option value="mobile-money">Mobile Money</option>
+                            <option value="card">Credit/Debit Card</option>
+                            <option value="cash">Cash</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes">Special Instructions (Optional)</label>
+                        <textarea id="notes" name="notes" rows="3" placeholder="Any special instructions for the driver..."></textarea>
+                    </div>
+                    
+                    <div class="fare-preview">
+                        <h3>Fare Estimate</h3>
+                        <div class="fare-amount">₵<span id="estimatedFare">0.00</span></div>
+                        <p class="fare-note">*Final fare may vary based on actual distance and time</p>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBookRide">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="confirmBookRide">Book Ride</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Ride Modal -->
+    <div class="modal" id="scheduleRideModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" id="closeScheduleRideModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2>Schedule a Ride</h2>
+            </div>
+            <div class="modal-body">
+                <form id="scheduleRideForm">
+                    <div class="form-group">
+                        <label for="schedulePickup">Pickup Location</label>
+                        <input type="text" id="schedulePickup" name="pickupLocation" placeholder="Enter pickup location" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="scheduleDestination">Destination</label>
+                        <input type="text" id="scheduleDestination" name="destination" placeholder="Enter destination" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="scheduleDate">Pickup Date</label>
+                        <input type="date" id="scheduleDate" name="date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="scheduleTime">Pickup Time</label>
+                        <input type="time" id="scheduleTime" name="time" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="scheduleRideType">Ride Type</label>
+                        <select id="scheduleRideType" name="rideType" required>
+                            <option value="">Select ride type</option>
+                            <option value="standard">Standard</option>
+                            <option value="premium">Premium</option>
+                            <option value="shared">Shared Ride</option>
+                            <option value="bike">Motorcycle</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="schedulePaymentMethod">Payment Method</label>
+                        <select id="schedulePaymentMethod" name="paymentMethod" required>
+                            <option value="">Select payment method</option>
+                            <option value="wallet">Wallet</option>
+                            <option value="mobile-money">Mobile Money</option>
+                            <option value="card">Credit/Debit Card</option>
+                            <option value="cash">Cash</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelScheduleRide">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="confirmScheduleRide">Schedule Ride</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ride Details Modal -->
+    <div class="modal" id="rideDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" id="closeRideDetailsModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2 id="rideDetailsTitle">Ride Details</h2>
+            </div>
+            <div class="modal-body">
+                <div id="rideDetailsContent">
+                    <!-- Ride details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="rides.js"></script>
+</body>
+</html>

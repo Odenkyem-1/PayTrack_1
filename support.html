@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - PayTrack Ghana</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="support.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <button class="back-btn" id="backBtn">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <h1 class="app-title">Support</h1>
+        <div class="header-spacer"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-content">
+        <!-- Help Center Section -->
+        <section class="help-section">
+            <h2><i class="fas fa-question-circle"></i> Help Center</h2>
+            <p class="help-intro">Find answers to common questions and get help with PayTrack</p>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <div class="action-card">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Fare Calculator</h3>
+                    <p>Learn how to calculate fares</p>
+                </div>
+                <div class="action-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Location Services</h3>
+                    <p>Using location features</p>
+                </div>
+                <div class="action-card">
+                    <i class="fas fa-user"></i>
+                    <h3>Account Issues</h3>
+                    <p>Account and profile help</p>
+                </div>
+                <div class="action-card">
+                    <i class="fas fa-credit-card"></i>
+                    <h3>Payment Help</h3>
+                    <p>Payment and billing support</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <h2><i class="fas fa-lightbulb"></i> Frequently Asked Questions</h2>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How does PayTrack calculate fares?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>PayTrack uses government-approved fare rates and calculates based on distance, region, and vehicle type. Our calculations are transparent and follow official Ghana transport regulations.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Is my location data secure?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we take your privacy seriously. Location data is only used for fare calculation and is not stored permanently. We follow strict data protection guidelines.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Which regions are supported?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Currently, we support Greater Accra, Ashanti, Western, Central, and Eastern regions. More regions are being added regularly.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How accurate are the fare estimates?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our fare estimates are based on official government rates and are typically within 5% accuracy. However, actual fares may vary slightly due to traffic conditions and driver discretion.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can I save my frequent destinations?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! You can save your home, work, and other frequent destinations in your account settings for quick access.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What if I find an incorrect fare?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Please report any incorrect fares through our contact form. We regularly update our fare database and appreciate your feedback.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Support Section -->
+        <section class="contact-section">
+            <h2><i class="fas fa-headset"></i> Contact Support</h2>
+            <p class="contact-intro">Can't find what you're looking for? Get in touch with our support team</p>
+            
+            <form class="contact-form" id="supportForm">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" value="John Mensah" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" value="john.mensah@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number (Optional)</label>
+                    <input type="tel" id="phone" name="phone" value="+233 24 123 4567">
+                </div>
+                
+                <div class="form-group">
+                    <label for="issue">Issue Type</label>
+                    <select id="issue" name="issue" required>
+                        <option value="">Select an issue type</option>
+                        <option value="technical">Technical Problem</option>
+                        <option value="fare">Fare Calculation Issue</option>
+                        <option value="account">Account Problem</option>
+                        <option value="feature">Feature Request</option>
+                        <option value="bug">Bug Report</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="priority">Priority</label>
+                    <select id="priority" name="priority" required>
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Please describe your issue or inquiry in detail..."></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Message
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Contact Information -->
+        <section class="contact-info-section">
+            <h2><i class="fas fa-info-circle"></i> Contact Information</h2>
+            
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <i class="fas fa-envelope"></i>
+                    <div class="contact-details">
+                        <h3>Email Support</h3>
+                        <p>support@paytrack.gh</p>
+                        <small>Response within 24 hours</small>
+                    </div>
+                </div>
+                
+                <div class="contact-method">
+                    <i class="fas fa-phone"></i>
+                    <div class="contact-details">
+                        <h3>Phone Support</h3>
+                        <p>+233 20 123 4567</p>
+                        <small>Monday - Friday, 8AM - 6PM</small>
+                    </div>
+                </div>
+                
+                <div class="contact-method">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div class="contact-details">
+                        <h3>Office Address</h3>
+                        <p>Accra, Greater Accra, Ghana</p>
+                        <small>Visit by appointment only</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-item">
+            <i class="fas fa-home nav-icon"></i>
+            <span>Home</span>
+        </a>
+        <a href="fares.html" class="nav-item">
+            <i class="fas fa-money-bill-wave nav-icon"></i>
+            <span>Fares</span>
+        </a>
+        <a href="accounts.html" class="nav-item active">
+            <i class="fas fa-user nav-icon"></i>
+            <span>Account</span>
+        </a>
+    </nav>
+
+    <script src="support.js"></script>
+</body>
+</html>

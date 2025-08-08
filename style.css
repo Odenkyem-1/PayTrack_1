@@ -1,0 +1,875 @@
+:root {
+  --primary: #0A2463;
+  --primary-light: #3E92CC;
+  --secondary: #00E8FF;
+  --accent: #FF6B35;
+  --background: #F8F9FA;
+  --card-bg: #FFFFFF;
+  --text: #2D2D2D;
+  --text-light: #7A7A7A;
+  --border: #E0E0E0;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  --transition: all 0.3s ease;
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  color: var(--text);
+  background-color: var(--background);
+  line-height: 1.5;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(70px + var(--safe-area-inset-bottom));
+}
+
+/* Improved Top Bar */
+.top-bar {
+  background-color: var(--primary);
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo img {
+  height: 30px;
+  width: auto;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: var(--transition);
+}
+
+.menu-btn:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Enhanced Map Container */
+.map-container {
+  height: 50vh;
+  min-height: 300px;
+  position: relative;
+  width: 100%;
+}
+
+#map {
+  height: 100%;
+  width: 100%;
+}
+
+.map-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 500;
+}
+
+.map-btn {
+  width: 44px;
+  height: 44px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--primary);
+  transition: var(--transition);
+}
+
+.map-btn:active {
+  transform: scale(0.95);
+}
+
+/* Custom Map Marker Styles */
+.user-marker {
+  background-color: var(--primary) !important;
+  border-radius: 50% !important;
+  border: 2px solid white !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: var(--shadow) !important;
+  color: white !important;
+  font-size: 1rem !important;
+}
+
+.landmark-marker {
+  background-color: var(--accent) !important;
+  border-radius: 50% !important;
+  border: 2px solid white !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: var(--shadow) !important;
+  color: white !important;
+  font-size: 1rem !important;
+}
+
+/* Improved Content Section */
+.content-section {
+  padding: 20px;
+  flex-grow: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tagline {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.3;
+}
+
+/* Enhanced Search */
+.search-container {
+  background: white;
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.search-container:focus-within {
+  box-shadow: 0 0 0 2px var(--primary-light);
+  transform: scale(1.02);
+}
+
+.search-icon {
+  color: var(--text-light);
+  font-size: 1.2rem;
+  margin-right: 12px;
+  transition: color 0.3s ease;
+}
+
+.search-container:focus-within .search-icon {
+  color: var(--primary);
+}
+
+#destination-input {
+  flex-grow: 1;
+  border: none;
+  background: none;
+  font-size: 1rem;
+  color: var(--text);
+  outline: none;
+  min-height: 24px;
+  padding-right: 40px;
+}
+
+.search-btn {
+  position: absolute;
+  right: 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+  background: var(--primary-light);
+  transform: scale(1.1);
+}
+
+.search-btn:active {
+  transform: scale(0.95);
+}
+
+/* Fare Card with enhanced animations */
+.fare-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-top: 20px;
+  display: none;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+.fare-card.visible {
+  display: block;
+  transform: translateY(0);
+  opacity: 1;
+  animation: slideInUp 0.5s ease-out;
+}
+
+.fare-amount {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 10px;
+  animation: pulse 2s infinite;
+}
+
+.fare-details p {
+  color: var(--text-light);
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+}
+
+/* Enhanced map controls */
+.map-btn {
+  width: 44px;
+  height: 44px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--primary);
+  transition: all 0.3s ease;
+}
+
+.map-btn:hover {
+  background: var(--primary);
+  color: white;
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px rgba(10, 36, 99, 0.3);
+}
+
+.map-btn:active {
+  transform: scale(0.95);
+}
+
+/* Enhanced map markers */
+.destination-marker {
+  background-color: var(--accent) !important;
+  border-radius: 50% !important;
+  border: 2px solid white !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: var(--shadow) !important;
+  color: white !important;
+  font-size: 1rem !important;
+}
+
+.destination-marker.bounce {
+  animation: bounce 1s ease-out;
+}
+
+/* Enhanced sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -320px;
+  width: 85%;
+  max-width: 320px;
+  height: 100vh;
+  background: white;
+  z-index: 1100;
+  transition: all 0.3s ease-out;
+  box-shadow: 4px 0 15px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+}
+
+.sidebar.open {
+  left: 0;
+  transform: translateX(0);
+}
+
+.sidebar-header {
+  background: var(--primary);
+  color: white;
+  padding: 70px 20px 20px;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.1);
+}
+
+.close-btn:active {
+  transform: scale(0.95);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+.user-text h2 {
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.user-text p {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.menu-items {
+  padding: 20px 0;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 16px 25px;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background: rgba(10, 36, 99, 0.05);
+  transform: translateX(5px);
+}
+
+.menu-item:active {
+  background: rgba(10, 36, 99, 0.1);
+  transform: translateX(2px);
+}
+
+.menu-icon {
+  width: 24px;
+  text-align: center;
+  margin-right: 15px;
+  font-size: 1.1rem;
+  color: var(--primary);
+  transition: all 0.3s ease;
+}
+
+.menu-item:hover .menu-icon {
+  color: var(--primary-light);
+  transform: scale(1.1);
+}
+
+.menu-title {
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.menu-item:hover .menu-title {
+  color: var(--primary);
+}
+
+.sidebar-footer {
+  padding: 15px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-light);
+  text-align: center;
+}
+
+/* Enhanced menu button */
+.menu-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.menu-btn:hover::before {
+  left: 100%;
+}
+
+.menu-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+.menu-btn:active {
+  transform: scale(0.95);
+}
+
+/* Enhanced bottom navigation */
+.bottom-nav {
+  display: flex;
+  background: white;
+  border-top: 1px solid var(--border);
+  height: calc(70px + var(--safe-area-inset-bottom));
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding-bottom: var(--safe-area-inset-bottom);
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--text-light);
+  font-size: 0.75rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  padding: 8px 0;
+}
+
+.nav-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 232, 255, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.nav-item:hover::before {
+  left: 100%;
+}
+
+.nav-item:hover {
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.nav-item.active {
+  color: var(--primary);
+}
+
+.nav-icon {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+  transition: all 0.3s ease;
+}
+
+.nav-item:hover .nav-icon {
+  transform: scale(1.1);
+}
+
+.nav-item.active .nav-icon {
+  color: var(--secondary);
+}
+
+/* Enhanced animations */
+@keyframes slideInUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(30px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { 
+    transform: translateX(-50%) translateY(-20px); 
+    opacity: 0; 
+  }
+  to { 
+    transform: translateX(-50%) translateY(0); 
+    opacity: 1; 
+  }
+}
+
+@keyframes slideOut {
+  from { 
+    transform: translateX(-50%) translateY(0); 
+    opacity: 1; 
+  }
+  to { 
+    transform: translateX(-50%) translateY(-20px); 
+    opacity: 0; 
+  }
+}
+
+/* Enhanced overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Enhanced fare card */
+.fare-card.visible {
+  display: block;
+  animation: slideInUp 0.5s ease-out;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.fare-card.visible:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+/* Prevent scrolling when sidebar is open */
+body.sidebar-open {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Samsung A35 specific adjustments */
+@media (max-width: 412px) {
+  .sidebar {
+    width: 85%;
+    left: -85%; /* Match the width percentage */
+  }
+  
+  .menu-item {
+    padding: 14px 18px;
+  }
+  
+  .sidebar-header {
+    padding: 60px 15px 15px;
+  }
+}
+
+/* Responsive Adjustments */
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+  
+  .bottom-nav {
+    position: static;
+    height: 70px;
+    padding-bottom: 0;
+  }
+  
+  .content-section {
+    padding-bottom: 20px;
+  }
+  
+  .tagline {
+    font-size: 1.8rem;
+  }
+}
+
+/* Samsung A35 specific optimizations */
+@media (max-width: 412px) and (max-height: 915px) {
+  .map-container {
+    height: 45vh;
+  }
+  
+  .tagline {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+  }
+  
+  .search-container {
+    padding: 10px 14px;
+  }
+}
+
+/* Enhanced button animations */
+@keyframes buttonPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes buttonShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+@keyframes buttonSuccess {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Button states */
+.btn-success {
+  animation: buttonSuccess 0.5s ease-out;
+}
+
+.btn-error {
+  animation: buttonShake 0.5s ease-out;
+}
+
+.btn-loading {
+  animation: buttonPulse 1s infinite;
+}
+
+/* Enhanced search button */
+.search-btn {
+  position: absolute;
+  right: 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.search-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.search-btn:hover::before {
+  left: 100%;
+}
+
+.search-btn:hover {
+  background: var(--primary-light);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(10, 36, 99, 0.3);
+}
+
+.search-btn:active {
+  transform: scale(0.95);
+}
+
+/* Enhanced map controls */
+.map-btn {
+  width: 44px;
+  height: 44px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--primary);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.map-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(10, 36, 99, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.map-btn:hover::before {
+  left: 100%;
+}
+
+.map-btn:hover {
+  background: var(--primary);
+  color: white;
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px rgba(10, 36, 99, 0.3);
+}
+
+.map-btn:active {
+  transform: scale(0.95);
+}
+
+/* Enhanced back button */
+.back-btn {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  z-index: 10;
+  position: relative;
+  overflow: hidden;
+}
+
+.back-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.back-btn:hover::before {
+  left: 100%;
+}
+
+.back-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+.back-btn:active {
+  transform: scale(0.95);
+}
+

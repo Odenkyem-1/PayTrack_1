@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings - PayTrack Ghana</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="accounts.css">
+</head>
+<body>
+    <!-- Account Header -->
+    <div class="account-header">
+        <button class="back-btn" id="backBtn">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <div class="profile-icon-container">
+            <div class="profile-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="add-photo-badge">
+                <i class="fas fa-plus"></i>
+            </div>
+        </div>
+        <div class="user-name">John Mensah</div>
+        <div class="user-email">john.mensah@example.com</div>
+    </div>
+    
+    <!-- Settings Container -->
+    <div class="settings-container">
+        <div class="section-title">Account Settings</div>
+        
+        <!-- Personal Info -->
+        <div class="settings-item" id="personalInfoBtn" onclick="window.location.href='personal-info.html'">
+            <div class="settings-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="settings-content">
+                <div class="settings-title">Personal Info</div>
+                <div class="settings-description">Update your name, phone number, and email</div>
+            </div>
+            <div class="settings-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        
+        <!-- Login & Security -->
+        <div class="settings-item" id="securityBtn">
+            <div class="settings-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <div class="settings-content">
+                <div class="settings-title">Login & Security</div>
+                <div class="settings-description">Password, 2-step verification, login methods</div>
+            </div>
+            <div class="settings-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        
+        <!-- Privacy -->
+        <div class="settings-item" id="privacyBtn">
+            <div class="settings-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="settings-content">
+                <div class="settings-title">Privacy</div>
+                <div class="settings-description">Data sharing, permissions, visibility preferences</div>
+            </div>
+            <div class="settings-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        
+        <!-- Payment Methods -->
+        <div class="settings-item">
+            <div class="settings-icon">
+                <i class="fas fa-credit-card"></i>
+            </div>
+            <div class="settings-content">
+                <div class="settings-title">Payment Methods</div>
+                <div class="settings-description">Add or remove payment options</div>
+            </div>
+            <div class="settings-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        
+        <!-- Notifications -->
+        <div class="settings-item">
+            <div class="settings-icon">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="settings-content">
+                <div class="settings-title">Notifications</div>
+                <div class="settings-description">Manage notification preferences</div>
+            </div>
+            <div class="settings-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        
+        <!-- Preferences -->
+        <div class="settings-item">
+            <div class="settings-icon">
+                <i class="fas fa-cog"></i>
+            </div>
+            <div class="settings-content">
+                <div class="settings-title">Preferences</div>
+                <div class="settings-description">Language, theme, and app settings</div>
+            </div>
+            <div class="settings-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        
+        <!-- NEW: Saved Places Section -->
+        <div class="section-title">Saved Places</div>
+        
+        <!-- Home Location -->
+        <div class="settings-item" id="homeLocation">
+            <div class="settings-icon">
+                <i class="fas fa-home"></i>
+            </div>
+            <div class="settings-content">
+                <div class="settings-title">Home Location</div>
+                <div class="settings-description" id="homeAddress">Not set</div>
+            </div>
+            <div class="settings-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        
+        <!-- Work Location -->
+        <div class="settings-item" id="workLocation">
+            <div class="settings-icon">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <div class="settings-content">
+                <div class="settings-title">Work Location</div>
+                <div class="settings-description" id="workAddress">Not set</div>
+            </div>
+            <div class="settings-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        
+        <!-- Add a Place -->
+        <div class="settings-item" id="addPlace">
+            <div class="settings-icon" style="background-color: #E6F7FF;">
+                <i class="fas fa-plus"></i>
+            </div>
+            <div class="settings-content">
+                <div class="settings-title">Add a Place</div>
+                <div class="settings-description">Save frequent destinations</div>
+            </div>
+            <div class="settings-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        
+        <!-- Saved Places List -->
+        <div id="savedPlacesList" class="saved-places-container">
+            <!-- Dynamically added saved places will appear here -->
+        </div>
+        
+        <div class="section-title">Support</div>
+        
+        <!-- Help Center -->
+        <div class="settings-item" onclick="window.location.href='support.html'">
+            <div class="settings-icon">
+                <i class="fas fa-question-circle"></i>
+            </div>
+            <div class="settings-content">
+                <div class="settings-title">Help Center</div>
+                <div class="settings-description">Find answers to common questions</div>
+            </div>
+            <div class="settings-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        
+        <!-- Contact Support -->
+        <div class="settings-item" onclick="window.location.href='contact.html'">
+            <div class="settings-icon">
+                <i class="fas fa-headset"></i>
+            </div>
+            <div class="settings-content">
+                <div class="settings-title">Contact Support</div>
+                <div class="settings-description">Get help from our support team</div>
+            </div>
+            <div class="settings-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        
+        <!-- About -->
+        <div class="settings-item" onclick="window.location.href='about.html'">
+            <div class="settings-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="settings-content">
+                <div class="settings-title">About PayTrack</div>
+                <div class="settings-description">Version 1.0 • Terms of Service • Privacy Policy</div>
+            </div>
+            <div class="settings-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        
+        <!-- Logout -->
+        <div class="settings-item" id="logoutBtn">
+            <div class="settings-icon" style="background-color: #FFF0F0; color: #E53935;">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+            <div class="settings-content">
+                <div class="settings-title" style="color: #E53935;">Log Out</div>
+                <div class="settings-description">Sign out of your account</div>
+            </div>
+        </div>
+    </div>
+    
+     <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <a href="home.html" class="nav-item">
+            <i class="fas fa-home nav-icon"></i>
+            <span>Home</span>
+        </a>
+        <a href="fares.html" class="nav-item ">
+            <i class="fas fa-money-bill-wave nav-icon"></i>
+            <span>Fares</span>
+        </a>
+        <a href="accounts.html" class="nav-item active ">  
+            <i class="fas fa-user nav-icon"></i>
+            <span>Account</span>
+        </a>
+    </div>
+    
+    <!-- Modals (existing modals) -->
+    
+    <!-- Personal Info Modal -->
+    <div class="modal" id="personalInfoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" id="closePersonalInfoModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2>Personal Information</h2>
+            </div>
+            <div class="modal-body">
+                <form id="personalInfoForm">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" id="fullName" value="John Mensah" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" id="emailAddress" value="john.mensah@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-input" id="phoneNumber" value="+233 24 123 4567" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Date of Birth</label>
+                        <input type="date" class="form-input" id="dateOfBirth" value="1990-01-01">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Gender</label>
+                        <select class="form-input" id="gender">
+                            <option value="male" selected>Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                            <option value="prefer-not-to-say">Prefer not to say</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Address</label>
+                        <textarea class="form-input" id="address" rows="3" placeholder="Enter your full address">Accra, Greater Accra, Ghana</textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelPersonalInfo">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="savePersonalInfo">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- NEW: Location Editor Modal -->
+    <div class="modal" id="locationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" id="closeLocationModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2 id="locationModalTitle">Set Location</h2>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Location Type</label>
+                    <select class="form-input" id="locationType">
+                        <option value="home">Home</option>
+                        <option value="work">Work</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Location Name</label>
+                    <input type="text" class="form-input" id="locationName" placeholder="e.g. My Gym">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Address</label>
+                    <textarea class="form-input" id="locationAddress" rows="3" placeholder="Enter full address"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn btn-secondary" id="cancelLocation">Cancel</button>
+                    <button class="btn btn-primary" id="saveLocation">Save Location</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- About PayTrack Modal -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" id="closeAboutModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2>About PayTrack</h2>
+            </div>
+            <div class="modal-body">
+                <button class="scroll-btn scroll-top" id="aboutScrollTop" title="Scroll to top">
+                    <i class="fas fa-chevron-up"></i>
+                </button>
+                <button class="scroll-btn scroll-bottom" id="aboutScrollBottom" title="Scroll to bottom">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="about-content">
+                    <div class="app-logo">
+                        <img src="assets/logo.jpg" alt="PayTrack Logo" style="width: 80px; height: 80px; border-radius: 16px; margin-bottom: 20px;">
+                    </div>
+                    
+                    <h3>PayTrack Ghana</h3>
+                    <p class="version">Version 1.0.0</p>
+                    
+                    <div class="about-section">
+                        <h4>Our Mission</h4>
+                        <p>To provide fair, transparent, and reliable fare information for every Ghanaian commuter, ensuring no one pays more than they should for their journey.</p>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h4>What We Do</h4>
+                        <ul>
+                            <li>Calculate government-approved transport fares</li>
+                            <li>Provide real-time fare information</li>
+                            <li>Help commuters plan their journeys</li>
+                            <li>Ensure transparency in transport pricing</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h4>Features</h4>
+                        <ul>
+                            <li>Accurate fare calculations</li>
+                            <li>Real-time location tracking</li>
+                            <li>Route planning assistance</li>
+                            <li>Government-approved rates</li>
+                            <li>Multi-region support</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h4>Contact Information</h4>
+                        <p><strong>Email:</strong> support@paytrack.gh</p>
+                        <p><strong>Phone:</strong> +233 20 123 4567</p>
+                        <p><strong>Address:</strong> Accra, Greater Accra, Ghana</p>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h4>Legal</h4>
+                        <p><a href="#" class="legal-link">Terms of Service</a> • <a href="#" class="legal-link">Privacy Policy</a> • <a href="#" class="legal-link">Data Protection</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Support Modal -->
+    <div class="modal" id="supportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" id="closeSupportModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2>Help & Support</h2>
+            </div>
+            <div class="modal-body">
+                <button class="scroll-btn scroll-top" id="supportScrollTop" title="Scroll to top">
+                    <i class="fas fa-chevron-up"></i>
+                </button>
+                <button class="scroll-btn scroll-bottom" id="supportScrollBottom" title="Scroll to bottom">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="support-content">
+                    <div class="support-section">
+                        <h4><i class="fas fa-question-circle"></i> Frequently Asked Questions</h4>
+                        
+                        <div class="faq-item">
+                            <h5>How does PayTrack calculate fares?</h5>
+                            <p>PayTrack uses government-approved rates and distance calculations to provide accurate fare estimates for your journey.</p>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <h5>Is the fare information accurate?</h5>
+                            <p>Yes, all fares are based on official government rates and are regularly updated to ensure accuracy.</p>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <h5>Can I save my frequent routes?</h5>
+                            <p>Yes, you can save your home, work, and other frequent destinations in your account settings.</p>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <h5>Does PayTrack work offline?</h5>
+                            <p>Basic fare calculations work offline, but real-time features require an internet connection.</p>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <h5>How do I report an issue?</h5>
+                            <p>You can contact our support team through the contact form or email us directly at support@paytrack.gh</p>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <h5>What regions does PayTrack support?</h5>
+                            <p>PayTrack currently supports all major regions in Ghana including Greater Accra, Ashanti, Western, and more.</p>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <h5>How often are fare rates updated?</h5>
+                            <p>Fare rates are updated regularly to reflect current government-approved rates and market conditions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="support-section">
+                        <h4><i class="fas fa-book"></i> User Guide</h4>
+                        <ul>
+                            <li><a href="#" class="guide-link">Getting Started</a></li>
+                            <li><a href="#" class="guide-link">How to Calculate Fares</a></li>
+                            <li><a href="#" class="guide-link">Saving Locations</a></li>
+                            <li><a href="#" class="guide-link">Understanding Fare Rates</a></li>
+                            <li><a href="#" class="guide-link">Troubleshooting</a></li>
+                            <li><a href="#" class="guide-link">Privacy & Security</a></li>
+                            <li><a href="#" class="guide-link">Account Management</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="support-section">
+                        <h4><i class="fas fa-tools"></i> Troubleshooting</h4>
+                        <ul>
+                            <li>App not loading? Try refreshing the page</li>
+                            <li>Location not working? Check your browser permissions</li>
+                            <li>Fares not calculating? Check your internet connection</li>
+                            <li>Map not showing? Try a different browser</li>
+                            <li>Slow performance? Clear browser cache</li>
+                            <li>Login issues? Check your internet connection</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="support-section">
+                        <h4><i class="fas fa-info-circle"></i> Additional Information</h4>
+                        <ul>
+                            <li>PayTrack is free to use</li>
+                            <li>No personal data is stored without permission</li>
+                            <li>All calculations are done locally for privacy</li>
+                            <li>Regular updates improve accuracy</li>
+                            <li>24/7 support available via contact form</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contact Support Modal -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" id="closeContactModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2>Contact Support</h2>
+            </div>
+            <div class="modal-body">
+                <button class="scroll-btn scroll-top" id="contactScrollTop" title="Scroll to top">
+                    <i class="fas fa-chevron-up"></i>
+                </button>
+                <button class="scroll-btn scroll-bottom" id="contactScrollBottom" title="Scroll to bottom">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <select class="form-input" id="contactSubject" required>
+                            <option value="">Select a subject</option>
+                            <option value="technical-issue">Technical Issue</option>
+                            <option value="fare-inquiry">Fare Inquiry</option>
+                            <option value="feature-request">Feature Request</option>
+                            <option value="bug-report">Bug Report</option>
+                            <option value="general">General Inquiry</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" class="form-input" id="contactName" value="John Mensah" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" id="contactEmail" value="john.mensah@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Phone Number (Optional)</label>
+                        <input type="tel" class="form-input" id="contactPhone" value="+233 24 123 4567">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-input" id="contactMessage" rows="5" placeholder="Please describe your issue or inquiry in detail..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Priority</label>
+                        <select class="form-input" id="contactPriority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelContact">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="sendContact">Send Message</button>
+                    </div>
+                </form>
+                
+                <div class="contact-info">
+                    <h4>Other Ways to Reach Us</h4>
+                    <div class="contact-method">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@paytrack.gh</span>
+                    </div>
+                    <div class="contact-method">
+                        <i class="fas fa-phone"></i>
+                        <span>+233 20 123 4567</span>
+                    </div>
+                    <div class="contact-method">
+                        <i class="fas fa-clock"></i>
+                        <span>Mon-Fri: 8AM-6PM GMT</span>
+                    </div>
+                    <div class="contact-method">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Accra, Greater Accra, Ghana</span>
+                    </div>
+                    <div class="contact-method">
+                        <i class="fas fa-globe"></i>
+                        <span>www.paytrack.gh</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="accounts.js"></script>
+</body>
+</html>
